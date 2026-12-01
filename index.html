@@ -287,7 +287,7 @@
     <span class="bee">🐝</span> BeeLead
   </div>
   <h1 id="page-title">سياسة الخصوصية</h1>
-  <p class="sub" id="page-sub">آخر تحديث: 9 نوفمبر 2026</p>
+  <p class="sub" id="page-sub">آخر تحديث: 2 ديسمبر 2026</p>
 
   <div class="lang-toggle" role="group" aria-label="Language">
     <button id="btn-ar" class="active" type="button">العربية</button>
@@ -346,7 +346,7 @@
       </p>
       <p>
         صُمِّم BeeLead ليعمل بشكل أساسي دون اتصال بالإنترنت (offline-first)، وتُخزَّن
-        معظم البيانات في قاعدة بيانات محلية مشفّرة على جهازك.
+        معظم البيانات في قاعدة بيانات محلية داخل مساحة التخزين الخاصة بالتطبيق على جهازك، وتُشفَّر النسخ الاحتياطية عند رفعها إلى Google Drive الخاص بك.
       </p>
 
       <h2 id="ar-2">2. المعلومات التي نجمعها</h2>
@@ -438,7 +438,6 @@
             <tr><td><code>READ_PHONE_STATE</code></td><td>الكشف عن حالة المكالمة (رنين/جارية/انتهت).</td></tr>
             <tr><td><code>READ_PHONE_NUMBERS</code></td><td>التقاط رقم المتصل لعرضه في النافذة المنبثقة.</td></tr>
             <tr><td><code>READ_CALL_LOG</code></td><td>الرجوع لسجل المكالمات كخيار احتياطي لمعرفة الرقم.</td></tr>
-            <tr><td><code>ANSWER_PHONE_CALLS</code></td><td>دعم ميزة الرد على المكالمات داخل التطبيق (اختياري).</td></tr>
             <tr><td><code>RECORD_AUDIO</code></td><td>تسجيل الملاحظات الصوتية التي تنشئها بنفسك فقط.</td></tr>
             <tr><td><code>READ_CONTACTS</code></td><td>استيراد جهات الاتصال كعملاء محتملين.</td></tr>
             <tr><td><code>WRITE_CONTACTS</code></td><td>حفظ عميل محتمل كجهة اتصال عند طلبك.</td></tr>
@@ -447,7 +446,8 @@
             <tr><td><code>FOREGROUND_SERVICE</code> / <code>_SPECIAL_USE</code></td><td>مراقبة المكالمات في الخلفية.</td></tr>
             <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>إعادة تشغيل خدمة مراقبة المكالمات وإعادة تفعيل التذكيرات المجدولة بعد إعادة تشغيل الجهاز.</td></tr>
             <tr><td><code>USE_BIOMETIC</code> / <code>USE_FINGERPRINT</code></td><td>فتح التطبيق باستخدام المستشعر الحيوي للجهاز (بصمة/وجه) عند تفعيل قفل التطبيق.</td></tr>
-            <tr><td><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code></td><td>جدولة التذكيرات بدقة.</td></tr>
+            <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>جدولة التذكيرات بدقة.</td></tr>
+            <tr><td><code>WAKE_LOCK</code></td><td>إبقاء المعالج نشطًا أثناء معالجة المكالمات ومهام الخلفية.</td></tr>
             <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>ضمان استمرار المراقبة في الخلفية.</td></tr>
             <tr><td><code>INTERNET</code></td><td>النسخ الاحتياطي (اختياري)، والتحقق من التحديثات.</td></tr>
             <tr><td><code>com.android.vending.BILLING</code></td><td>معالجة الاشتراكات داخل التطبيق والشراء مدى الحياة عبر Google Play Billing.</td></tr>
@@ -738,7 +738,6 @@
             <tr><td><code>READ_PHONE_STATE</code></td><td>Detect call state (ringing / off-hook / idle).</td></tr>
             <tr><td><code>READ_PHONE_NUMBERS</code></td><td>Retrieve the caller's number to display in the popup.</td></tr>
             <tr><td><code>READ_CALL_LOG</code></td><td>Fallback source for the caller's number.</td></tr>
-            <tr><td><code>ANSWER_PHONE_CALLS</code></td><td>Support in-app call answering (optional).</td></tr>
             <tr><td><code>RECORD_AUDIO</code></td><td>Record voice notes that you create.</td></tr>
             <tr><td><code>READ_CONTACTS</code></td><td>Import contacts as leads.</td></tr>
             <tr><td><code>WRITE_CONTACTS</code></td><td>Save a lead as a device contact on request.</td></tr>
@@ -747,7 +746,8 @@
             <tr><td><code>FOREGROUND_SERVICE</code> / <code>_SPECIAL_USE</code></td><td>Background call monitoring.</td></tr>
             <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Restart the call-monitoring foreground service and re-arm scheduled reminders after device reboot.</td></tr>
             <tr><td><code>USE_BIOMETIC</code> / <code>USE_FINGERPRINT</code></td><td>Unlock the App using the device's biometric sensor (fingerprint/face) when App Lock is enabled.</td></tr>
-            <tr><td><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code></td><td>Schedule exact reminders.</td></tr>
+            <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Schedule exact reminders.</td></tr>
+            <tr><td><code>WAKE_LOCK</code></td><td>Keep the CPU awake during call processing and background tasks.</td></tr>
             <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>Keep monitoring alive in the background.</td></tr>
             <tr><td><code>INTERNET</code></td><td>Optional backup &amp; update checks only.</td></tr>
             <tr><td><code>com.android.vending.BILLING</code></td><td>Process in-app subscriptions and lifetime purchase via Google Play Billing.</td></tr>
@@ -1048,7 +1048,6 @@
             <tr><td><code>READ_PHONE_STATE</code></td><td>Detectar el estado de la llamada (sonando / descolgado / inactivo).</td></tr>
             <tr><td><code>READ_PHONE_NUMBERS</code></td><td>Obtener el número del llamante para mostrarlo en la ventana emergente.</td></tr>
             <tr><td><code>READ_CALL_LOG</code></td><td>Fuente alternativa para obtener el número del llamante.</td></tr>
-            <tr><td><code>ANSWER_PHONE_CALLS</code></td><td>Soporte para responder llamadas dentro de la App (opcional).</td></tr>
             <tr><td><code>RECORD_AUDIO</code></td><td>Grabar las notas de voz que tú creas.</td></tr>
             <tr><td><code>READ_CONTACTS</code></td><td>Importar contactos como clientes potenciales.</td></tr>
             <tr><td><code>WRITE_CONTACTS</code></td><td>Guardar un cliente potencial como contacto del dispositivo cuando lo solicitas.</td></tr>
@@ -1057,7 +1056,8 @@
             <tr><td><code>FOREGROUND_SERVICE</code> / <code>_SPECIAL_USE</code></td><td>Monitoreo de llamadas en segundo plano.</td></tr>
             <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Reiniciar el servicio de monitoreo de llamadas en primer plano y rearmar recordatorios programados después de reiniciar el dispositivo.</td></tr>
             <tr><td><code>USE_BIOMETIC</code> / <code>USE_FINGERPRINT</code></td><td>Desbloquear la Aplicación usando el sensor biométrico del dispositivo (huella/cara) cuando el Bloqueo de App está activado.</td></tr>
-            <tr><td><code>SCHEDULE_EXACT_ALARM</code> / <code>USE_EXACT_ALARM</code></td><td>Programar recordatorios exactos.</td></tr>
+            <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Programar recordatorios exactos.</td></tr>
+            <tr><td><code>WAKE_LOCK</code></td><td>Mantener la CPU activa durante el procesamiento de llamadas y tareas en segundo plano.</td></tr>
             <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>Mantener el monitoreo activo en segundo plano.</td></tr>
             <tr><td><code>INTERNET</code></td><td>Solo para copia de seguridad opcional y comprobación de actualizaciones.</td></tr>
             <tr><td><code>com.android.vending.BILLING</code></td><td>Procesar suscripciones dentro de la aplicación y compra de por vida vía Google Play Billing.</td></tr>
@@ -1237,9 +1237,9 @@
 <script>
   // ── Page title & subtitle per language ───────────────────────────
   const PAGE_TITLES = {
-    ar: { title: 'سياسة الخصوصية', sub: 'آخر تحديث: 9 نوفمبر 2026' },
-    en: { title: 'Privacy Policy',  sub: 'Last updated: November 9, 2026' },
-    es: { title: 'Política de Privacidad', sub: 'Última actualización: 9 de noviembre de 2026' }
+    ar: { title: 'سياسة الخصوصية', sub: 'آخر تحديث: 2 ديسمبر 2026' },
+    en: { title: 'Privacy Policy',  sub: 'Last updated: December 2, 2026' },
+    es: { title: 'Política de Privacidad', sub: 'Última actualización: 2 de diciembre de 2026' }
   };
 
   const LANGS   = ['ar', 'en', 'es'];
