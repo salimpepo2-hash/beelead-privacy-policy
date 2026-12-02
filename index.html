@@ -885,7 +885,7 @@
       </div>
 
       <div class="callout info">
-        <strong>Resumen rápido:</strong> BeeLead te ayuda a capturar clientes de las llamadas entrantes. Tus datos se almacenan
+        <strong>Resumen rápido:</strong> BeeLead te ayuda a capturar prospectos de las llamadas entrantes. Tus datos se almacenan
         <strong>localmente en tu dispositivo</strong> de forma predeterminada. No
         vendemos tus datos ni los compartimos con terceros para fines de marketing.
         Recopilamos <strong>analíticas de uso anónimas</strong> (vía Firebase
@@ -932,7 +932,7 @@
         <li>Números de teléfono de llamadas entrantes / salientes / perdidas —
           <em>solo si otorgas el permiso</em>.</li>
         <li>Tipo de llamada, duración, fecha y hora.</li>
-        <li>Esta información se utiliza para mostrar un aviso tras la llamada que te pregunta si quieres guardar al llamante como cliente.</li>
+        <li>Esta información se utiliza para mostrar un aviso tras la llamada que te pregunta si quieres guardar al llamante como prospecto.</li>
         <li>Cuando termina una llamada de un número desconocido y no la guardas
           inmediatamente, la Aplicación almacena temporalmente el número como
           "llamada pendiente" (con marca de tiempo) hasta por 48 horas para que
@@ -942,8 +942,8 @@
 
       <h3>2.2 Contactos</h3>
       <ul>
-        <li><strong>Leer contactos</strong> — para importar contactos como clientes o para evitar pedirte que guardes números que ya existen.</li>
-        <li><strong>Escribir contactos</strong> — para guardar un cliente
+        <li><strong>Leer contactos</strong> — para importar contactos como prospectos o para evitar pedirte que guardes números que ya existen.</li>
+        <li><strong>Escribir contactos</strong> — para guardar un prospecto
           como contacto del dispositivo, <em>solo cuando lo solicitas explícitamente</em>.</li>
       </ul>
 
@@ -955,14 +955,14 @@
           explícitamente tu propia copia de seguridad en Google Drive.</li>
       </ul>
 
-      <h3>2.4 Datos de Clientes</h3>
+      <h3>2.4 Datos de Prospectos</h3>
       <ul>
         <li>Nombre, número de teléfono, notas de texto, etiquetas y recordatorios
           que tú creas.</li>
-        <li>Historial de llamadas asociado a cada cliente.</li>
+        <li>Historial de llamadas asociado a cada prospecto.</li>
         <li>Los números de teléfono se normalizan (código de país normalizado,
           espacios y formato eliminados) antes de almacenarse, y los nuevos
-          clientes se deduplican automáticamente contra los existentes
+          prospectos se deduplican automáticamente contra los existentes
           por su número normalizado para evitar entradas duplicadas.</li>
       </ul>
 
@@ -973,7 +973,7 @@
           Crashlytics</strong> (un producto de Firebase) junto con el ID anónimo
           del dispositivo, para ayudarnos a diagnosticar y corregir errores. No
           se incluyen números de teléfono, datos de contactos ni contenido de
-          clientes en los informes de fallos.</li>
+          prospectos en los informes de fallos.</li>
         <li>Un ID de dispositivo anónimo generado aleatoriamente para deduplicar
           informes de errores.</li>
         <li><strong>Analíticas de uso anónimas</strong> vía Firebase Analytics:
@@ -1023,8 +1023,8 @@
             <tr><td><code>READ_PHONE_NUMBERS</code></td><td>Obtener el número del llamante para mostrarlo en el aviso tras la llamada.</td></tr>
             <tr><td><code>READ_CALL_LOG</code></td><td>Fuente alternativa para obtener el número del llamante.</td></tr>
             <tr><td><code>RECORD_AUDIO</code></td><td>Grabar las notas de voz que tú creas.</td></tr>
-            <tr><td><code>READ_CONTACTS</code></td><td>Importar contactos como clientes.</td></tr>
-            <tr><td><code>WRITE_CONTACTS</code></td><td>Guardar un cliente como contacto del dispositivo cuando lo solicitas.</td></tr>
+            <tr><td><code>READ_CONTACTS</code></td><td>Importar contactos como prospectos.</td></tr>
+            <tr><td><code>WRITE_CONTACTS</code></td><td>Guardar un prospecto como contacto del dispositivo cuando lo solicitas.</td></tr>
             <tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>Mostrar el aviso tras la llamada sobre otras apps.</td></tr>
             <tr><td><code>POST_NOTIFICATIONS</code></td><td>Notificaciones de llamadas, recordatorios, estado de copia de seguridad, recordatorios de vencimiento de prueba y notificaciones de re-interacción (Android 13+).</td></tr>
             <tr><td><code>FOREGROUND_SERVICE</code> / <code>_SPECIAL_USE</code></td><td>Avisos tras la llamada en segundo plano.</td></tr>
@@ -1075,7 +1075,7 @@
         <li>La base de datos y los registros están excluidos de la copia de seguridad
           automática de Android mediante <code>backup_rules.xml</code> y
           <code>data_extraction_rules.xml</code>.</li>
-        <li>Tus datos personales (contactos, clientes, notas,
+        <li>Tus datos personales (contactos, prospectos, notas,
           grabaciones) <strong>nunca</strong> se transmiten a ningún servidor que
           operemos — no mantenemos ningún backend que recopile datos personales.
           Las analíticas de uso anónimas (solo conteos de eventos) se envían a
@@ -1094,7 +1094,7 @@
           contenido personal. Consulta
           <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacidad de Firebase</a>.</li>
         <li><strong>Google Play In-App Review API</strong> — para pedirte que califiques
-          la Aplicación en Play Store después de que hayas capturado varios clientes. Google controla cuándo (y si) aparece el diálogo de reseña.</li>
+          la Aplicación en Play Store después de que hayas capturado varios prospectos. Google controla cuándo (y si) aparece el diálogo de reseña.</li>
         <li><strong>Google Sign-In</strong> — solo cuando inicias sesión para la
           copia de seguridad en Drive.</li>
         <li><strong>Google Drive API</strong> — para almacenar copias de seguridad
@@ -1108,8 +1108,8 @@
         <li><strong>Google Play Billing</strong> — procesa suscripciones dentro
           de la aplicación y la compra de por vida. Ver <a href="https://policies.google.com/privacy"
           target="_blank" rel="noopener">Política de Privacidad de Google Play</a>.</li>
-        <li><strong>WhatsApp</strong> — desde la pantalla de detalles del cliente,
-          puedes abrir WhatsApp con el número de teléfono del cliente prellenado.
+        <li><strong>WhatsApp</strong> — desde la pantalla de detalles del prospecto,
+          puedes abrir WhatsApp con el número de teléfono del prospecto prellenado.
           Esto inicia WhatsApp directamente; no se envían datos a nosotros ni a
           ningún intermediario. WhatsApp es un servicio separado operado por
           Meta — ver <a href="https://www.whatsapp.com/legal/privacy-policy"
@@ -1121,7 +1121,7 @@
       <h2 id="es-7">7. Copia de Seguridad en Google Drive</h2>
       <p>Esta función es <strong>totalmente opcional</strong>. Cuando se activa:</p>
       <ul>
-        <li>Un archivo ZIP con tus datos (clientes, notas, grabaciones
+        <li>Un archivo ZIP con tus datos (prospectos, notas, grabaciones
           de voz) se sube a una carpeta llamada <code>BeeLead_Backups</code> dentro
           de tu propio Google Drive.</li>
         <li>La Aplicación nunca lee este archivo, y no existe ningún intermediario
@@ -1145,13 +1145,13 @@
 
       <h2 id="es-9">9. Retención de Datos</h2>
       <ul>
-        <li>Datos de clientes: se conservan hasta que los elimines.</li>
+        <li>Datos de prospectos: se conservan hasta que los elimines.</li>
         <li>Grabaciones de voz: se conservan hasta que las elimines o elimines el
-          cliente asociado.</li>
+          prospecto asociado.</li>
         <li>Registros de errores: se limpian automáticamente después de 30 días.</li>
         <li>Entradas de llamadas pendientes (no guardadas): se eliminan
           automáticamente después de 48 horas a menos que las guardes como
-          cliente.</li>
+          prospecto.</li>
         <li>Al desinstalar la Aplicación, todos los datos locales se eliminan
           permanentemente.</li>
       </ul>
@@ -1160,7 +1160,7 @@
       <ul>
         <li><strong>Acceso:</strong> ver todos tus datos desde la Aplicación.</li>
         <li><strong>Exportar:</strong> exportar tus datos como Excel o PDF.</li>
-        <li><strong>Eliminar:</strong> eliminar cualquier cliente o todos
+        <li><strong>Eliminar:</strong> eliminar cualquier prospecto o todos
           los datos desde Ajustes.</li>
         <li><strong>Revocar permisos:</strong> revocar cualquier permiso desde los
           Ajustes de Android.</li>
