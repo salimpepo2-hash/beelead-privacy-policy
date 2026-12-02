@@ -5,28 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0C2D48" />
 
-<!-- ════════════════════════════════════════════════════════════════ -->
-<!--  BeeLead Update Configuration                                    -->
-<!--                                                                  -->
-<!--  Edit this ONE line every time you upload a new build to Play.   -->
-<!--                                                                  -->
-<!--    minVersionCode    = app versionCode below which the app MUST  -->
-<!--                        force the user to update (unskippable).   -->
-<!--    latestVersionCode = app versionCode of the newest Play build  -->
-<!--                        (drives the optional daily prompt).       -->
-<!--                                                                  -->
-<!--  Decision rule (inside the app):                                 -->
-<!--    runningCode  <  minVersionCode     → REQUIRED update          -->
-<!--    runningCode >= minVersionCode                                     -->
-<!--                <  latestVersionCode  → OPTIONAL update (1x/day)  -->
-<!--    runningCode >= latestVersionCode  → up to date, no prompt     -->
-<!--                                                                  -->
-<!--  The values must match the "+N" suffix in pubspec.yaml           -->
-<!--  (version: 1.0.0+N) which becomes the Android versionCode.       -->
-<!-- ════════════════════════════════════════════════════════════════ -->
-<meta name="beelead-update-config"
-      content='{"minVersionCode":4,"latestVersionCode":4}' />
-
 <title>سياسة الخصوصية — BeeLead | Privacy Policy | Política de Privacidad</title>
 <meta name="description" content="سياسة الخصوصية لتطبيق BeeLead — Privacy Policy — Política de Privacidad." />
 <style>
@@ -67,6 +45,1226 @@
   header .logo{
     display:inline-flex;
     align-items:center;
+    gap:10px;
+    font-weight:800;
+    font-size: 22px;
+    letter-spacing:-.3px;
+    margin-bottom:14px;
+  }
+  header .logo .bee{
+    display:inline-block;
+    width:34px; height:34px;
+    background: var(--accent);
+    border-radius: 10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+  }
+  header h1{
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing:-.5px;
+  }
+  header p.sub{
+    margin: 0;
+    opacity:.9;
+    font-size: 15px;
+  }
+  .lang-toggle{
+    margin-top: 22px;
+    display:inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(255,255,255,.15);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .lang-toggle button{
+    background: transparent;
+    border:none;
+    color:#fff;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor:pointer;
+    font-family: inherit;
+    transition: background .2s;
+  }
+  .lang-toggle button.active{
+    background: var(--accent);
+  }
+
+  /* ---------- Main layout ---------- */
+  main{
+    max-width: var(--max);
+    margin: -22px auto 60px;
+    padding: 0 16px;
+  }
+  .card{
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 24px rgba(12,45,72,.06);
+    padding: 40px 36px;
+    border: 1px solid var(--border);
+  }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 26px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .meta span strong{ color: var(--text); font-weight:700;}
+
+  h2{
+    font-size: 22px;
+    color: var(--primary);
+    margin: 40px 0 14px;
+    font-weight: 800;
+    letter-spacing:-.3px;
+    scroll-margin-top: 20px;
+  }
+  h2:first-of-type{ margin-top: 8px; }
+
+  h3{
+    font-size: 17px;
+    color: var(--primary);
+    margin: 26px 0 10px;
+    font-weight: 700;
+  }
+  p{ margin: 0 0 14px; }
+  ul, ol{ margin: 0 0 16px; padding-inline-start: 22px; }
+  li{ margin-bottom: 8px; }
+
+  /* ---------- Callouts ---------- */
+  .callout{
+    border-inline-start: 4px solid var(--accent);
+    background: #FFF7EE;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+  .callout strong{ color: var(--primary); }
+  .callout.info{
+    border-color: var(--primary-light);
+    background:#EEF6FB;
+  }
+  .callout.warn{
+    border-color: var(--warning);
+    background:#FFF8E7;
+  }
+
+  /* ---------- TOC ---------- */
+  .toc{
+    background: #F5F7FA;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin: 26px 0 8px;
+  }
+  .toc h4{
+    margin: 0 0 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .toc ol{
+    margin:0;
+    padding-inline-start: 20px;
+    columns: 2;
+    column-gap: 26px;
+  }
+  .toc li{ font-size: 14px; margin-bottom: 6px; break-inside: avoid;}
+
+  /* ---------- Permission table ---------- */
+  .table-wrap{ overflow-x:auto; margin: 16px 0 22px; }
+  table{
+    width:100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 560px;
+  }
+  th, td{
+    text-align: start;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th{
+    background: #F5F7FA;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+  }
+  td code{
+    background:#EEF2F6;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    color: var(--primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    text-align:center;
+    padding: 30px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .contact-box{
+    background: #F5F7FA;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+  }
+  .contact-box a{ font-weight: 600; word-break: break-all; }
+
+  /* ---------- Language visibility ---------- */
+  [lang-block]{ display:none; }
+  [lang-block].visible{ display:block; }
+
+  /* ---------- Print ---------- */
+  @media print{
+    body{background:#fff;}
+    header{background:#fff;color:#000;padding:20px 0;}
+    header .logo .bee{background:#000;color:#fff;}
+    .lang-toggle{display:none;}
+    main{margin:0;padding:0;}
+    .card{box-shadow:none;border:none;padding:0;}
+    h2{page-break-after: avoid;}
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 640px){
+    header h1{ font-size: 23px; }
+    .card{ padding: 26px 20px; }
+    .toc ol{ columns: 1; }
+    h2{ font-size: 19px; }
+    .lang-toggle button{ padding: 7px 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="bee">🐝</span> BeeLead
+  </div>
+  <h1 id="page-title">سياسة الخصوصية</h1>
+  <p class="sub" id="page-sub">آخر تحديث: 2 ديسمبر 2026</p>
+
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button id="btn-ar" class="active" type="button">العربية</button>
+    <button id="btn-en" type="button">English</button>
+    <button id="btn-es" type="button">Español</button>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- ARABIC VERSION                                              -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div lang-block="ar" class="visible" id="content-ar">
+
+      <div class="meta">
+        <span><strong>التطبيق:</strong> BeeLead</span>
+        <span><strong>معرّف الحزمة:</strong> com.beelead.beelead</span>
+        <span><strong>المنصة:</strong> Android</span>
+        <span><strong>المطوّر:</strong> فريق BeeLead</span>
+      </div>
+
+      <div class="callout info">
+        <strong>ملخّص سريع:</strong> BeeLead تطبيق لمساعدتك على تسجيل العملاء
+        من المكالمات الواردة. تُخزَّن بياناتك <strong>محلياً على جهازك</strong> بشكل أساسي،
+        ولا نبيع بياناتك ولا نشاركها مع أي طرف ثالث لأغراض تسويقية. نجمع
+        <strong>تحليلات استخدام مجهولة الهوية</strong> (عبر Firebase Analytics) لتحسين التطبيق،
+        ولا نجمع من بياناتك إلا بالقدر اللازم لتقديم الخدمة.
+      </div>
+
+      <div class="toc">
+        <h4>محتويات السياسة</h4>
+        <ol>
+          <li><a href="#ar-1">مقدمة</a></li>
+          <li><a href="#ar-2">المعلومات التي نجمعها</a></li>
+          <li><a href="#ar-3">الأذونات المستخدمة وأسبابها</a></li>
+          <li><a href="#ar-4">كيف نستخدم معلوماتك</a></li>
+          <li><a href="#ar-5">تخزين البيانات وأمنها</a></li>
+          <li><a href="#ar-6">خدمات الطرف الثالث</a></li>
+          <li><a href="#ar-7">النسخ الاحتياطي على Google Drive</a></li>
+          <li><a href="#ar-8">مشاركة البيانات</a></li>
+          <li><a href="#ar-9">مدة الاحتفاظ بالبيانات</a></li>
+          <li><a href="#ar-10">حقوقك</a></li>
+          <li><a href="#ar-11">خصوصية الأطفال</a></li>
+          <li><a href="#ar-12">التغييرات على السياسة</a></li>
+          <li><a href="#ar-13">التواصل معنا</a></li>
+        </ol>
+      </div>
+
+      <h2 id="ar-1">1. مقدمة</h2>
+      <p>
+        يوضّح هذا البيان سياسة الخصوصية الخاصة بتطبيق <strong>BeeLead</strong>
+        ("التطبيق"، "نحن"). باستخدامك للتطبيق فإنك توافق على الممارسات الموضّحة في هذه
+        السياسة. إذا كنت لا توافق على أي جزء منها، يُرجى التوقف عن استخدام التطبيق.
+      </p>
+      <p>
+        صُمِّم BeeLead ليعمل بشكل أساسي دون اتصال بالإنترنت (offline-first)، وتُخزَّن
+        معظم البيانات في قاعدة بيانات محلية داخل مساحة التخزين الخاصة بالتطبيق على جهازك، وتُشفَّر النسخ الاحتياطية عند رفعها إلى Google Drive الخاص بك.
+      </p>
+
+      <h2 id="ar-2">2. المعلومات التي نجمعها</h2>
+
+      <h3>2.1 معلومات المكالمات</h3>
+      <ul>
+        <li>رقم هاتف المتصل (لمكالمات واردة/صادرة/فائتة) — <em>فقط إذا منحت الإذن</em>.</li>
+        <li>نوع المكالمة (واردة، صادرة، فائتة) ومدة المكالمة وتاريخها ووقتها.</li>
+        <li>تُستخدَم هذه المعلومات لعرض تنبيه ما بعد المكالمة الذي يسألك إن كنت تريد حفظ الرقم كعميل.</li>
+        <li>عند انتهاء مكالمة من رقم غير معروف وعدم حفظه فوراً، يُخزِّن التطبيق
+          الرقم مؤقتاً كـ"مكالمة معلَّقة" (مع الطابع الزمني) لمدة تصل إلى 48
+          ساعة لتتمكن من مراجعته وحفظه لاحقاً. تُحذَف المكالمات المعلَّقة التي
+          تتجاوز 48 ساعة تلقائياً.</li>
+      </ul>
+
+      <h3>2.2 جهات الاتصال</h3>
+      <ul>
+        <li>قراءة جهات الاتصال — لاستيرادها كعملاء أو لتفادي طلب تسجيل أرقام
+          موجودة مسبقاً.</li>
+        <li>كتابة جهات الاتصال — لحفظ عميل كجهة اتصال، <em>فقط عند طلبك المباشر</em>.</li>
+      </ul>
+
+      <h3>2.3 التسجيلات الصوتية</h3>
+      <ul>
+        <li>عند استخدامك لميزة "ملاحظة صوتية"، يُسجَّل الصوت عبر ميكروفون الجهاز
+          ويُخزَّن محلياً داخل التطبيق.</li>
+        <li>لا تُرفَع التسجيلات إلى أي خادم خارجي، إلا إذا فعّلت النسخ الاحتياطي
+          على Google Drive الخاص بك.</li>
+      </ul>
+
+      <h3>2.4 بيانات العملاء</h3>
+      <ul>
+        <li>الاسم، رقم الهاتف، الملاحظات النصية، التصنيفات (Labels)، والتذكيرات
+          التي تنشئها بنفسك.</li>
+        <li>سجل المكالمات المرتبط بكل عميل.</li>
+        <li>تُطبَّع أرقام الهواتف (توحيد رمز الدولة، إزالة المسافات والتنسيق)
+          قبل التخزين، ويتم منع تكرار العملاء تلقائياً بمطابقة
+          الرقم المطبَّع لتجنب الإدخالات المكررة.</li>
+      </ul>
+
+      <h3>2.5 معلومات الجهاز والتشخيص</h3>
+      <ul>
+        <li>طراز الجهاز، إصدار نظام Android، إصدار التطبيق.</li>
+        <li>تُرسَل سجلات الأخطاء والاستثناءات إلى <strong>Firebase Crashlytics</strong>
+          (أحد منتجات Firebase) مع معرّف الجهاز المجهول، لمساعدتنا في تشخيص
+          وإصلاح الأخطاء. لا تُضمَّن أرقام الهواتف أو بيانات جهات الاتصال أو
+          محتوى العملاء في تقارير الأعطال.</li>
+        <li>معرّف جهاز مجهول الهوية (Anonymous Device ID) يُولَّد عشوائياً لمنع
+          تكرار تقارير الأخطاء.</li>
+        <li><strong>تحليلات استخدام مجهولة الهوية</strong> عبر Firebase Analytics:
+          عدّادات أحداث مجمّعة وغير شخصية (مثل «تم تسجيل عميل»، «تم ضبط تذكير»،
+          «تمت مشاهدة شاشة الترقية») وخصائص على مستوى الجهاز (تفضيل اللغة، حالة
+          الاشتراك المميّز). <strong>لا تُرسَل أي أرقام هواتف أو أسماء أو ملاحظات
+          أو رسائل أو أي محتوى يُمكن تحديد هويتك منه</strong> إلى التحليلات.</li>
+      </ul>
+
+      <h3>2.6 إعدادات التطبيق</h3>
+      <ul>
+        <li>تفضيلات اللغة، المظهر (فاتح/داكن)، إعدادات تنبيه ما بعد المكالمة، وقائمة الأرقام
+          المتجاهَلة (الأرقام التي اخترت "تجاهلها دائماً").</li>
+      </ul>
+
+      <h3>2.7 المشتريات والاشتراكات</h3>
+      <ul>
+        <li>يقدّم التطبيق اشتراكات مميّزة اختيارية (شهري، سنوي) وشراءً لمرة
+          واحدة (مدى الحياة)، تتم معالجتها بالكامل عبر <strong>Google Play
+          Billing</strong>. لا نُعالج أو نخزّن معلومات الدفع الخاصة بك — تتولّى
+          Google جميع عمليات الدفع والفوترة والتحقق. نتلقّى فقط تأكيد حالة
+          شرائك (مميّز مقابل مجاني) وتاريخ انتهاء الشراء. راجع
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google Play</a>.</li>
+        <li>قد يُقدَّم للاشتراك الشهري والسنوي <strong>تجربة مجانية لمدة 7 أيام</strong>.
+          تُدار التجربة عبر Google Play Billing: إذا ألغيت قبل انتهاء التجربة
+          لن تُحسَب عليك أي رسوم؛ وإلا يبدأ اشتراكك تلقائياً. نخزّن فقط حالة
+          أهليتك للتجربة محلياً لتحديد الميزات التي يجب فتحها.</li>
+      </ul>
+
+      <h2 id="ar-3">3. الأذونات المستخدمة وأسبابها</h2>
+      <p>
+        يطلب التطبيق الأذونات التالية. يمكنك رفض أي منها، لكن بعض الميزات قد تتوقف
+        عن العمل:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>الإذن</th><th>الغرض</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>READ_PHONE_STATE</code></td><td>الكشف عن حالة المكالمة (رنين/جارية/انتهت).</td></tr>
+            <tr><td><code>READ_PHONE_NUMBERS</code></td><td>التقاط رقم المتصل لعرضه في تنبيه ما بعد المكالمة.</td></tr>
+            <tr><td><code>READ_CALL_LOG</code></td><td>الرجوع لسجل المكالمات كخيار احتياطي لمعرفة الرقم.</td></tr>
+            <tr><td><code>RECORD_AUDIO</code></td><td>تسجيل الملاحظات الصوتية التي تنشئها بنفسك فقط.</td></tr>
+            <tr><td><code>READ_CONTACTS</code></td><td>استيراد جهات الاتصال كعملاء.</td></tr>
+            <tr><td><code>WRITE_CONTACTS</code></td><td>حفظ عميل كجهة اتصال عند طلبك.</td></tr>
+            <tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>عرض تنبيه ما بعد المكالمة فوق الشاشة.</td></tr>
+            <tr><td><code>POST_NOTIFICATIONS</code></td><td>إشعارات المكالمات والتذكيرات وحالة النسخ الاحتياطي وتذكيرات انتهاء التجربة وإشعارات إعادة التفاعل (Android 13+).</td></tr>
+            <tr><td><code>FOREGROUND_SERVICE</code> / <code>_SPECIAL_USE</code></td><td>تشغيل تنبيه ما بعد المكالمة في الخلفية.</td></tr>
+            <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>إعادة تشغيل خدمة تنبيه ما بعد المكالمة وإعادة تفعيل التذكيرات المجدولة بعد إعادة تشغيل الجهاز.</td></tr>
+            <tr><td><code>USE_BIOMETIC</code> / <code>USE_FINGERPRINT</code></td><td>فتح التطبيق باستخدام المستشعر الحيوي للجهاز (بصمة/وجه) عند تفعيل قفل التطبيق.</td></tr>
+            <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>جدولة التذكيرات بدقة.</td></tr>
+            <tr><td><code>WAKE_LOCK</code></td><td>إبقاء المعالج نشطًا أثناء معالجة المكالمات ومهام الخلفية.</td></tr>
+            <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>ضمان استمرار تنبيه ما بعد المكالمة في الخلفية.</td></tr>
+            <tr><td><code>INTERNET</code></td><td>النسخ الاحتياطي (اختياري)، والتحقق من التحديثات.</td></tr>
+            <tr><td><code>com.android.vending.BILLING</code></td><td>معالجة الاشتراكات داخل التطبيق والشراء مدى الحياة عبر Google Play Billing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ar-4">4. كيف نستخدم معلوماتك</h2>
+      <ul>
+        <li>لتشغيل الميزة الأساسية: عرض تنبيه ما بعد المكالمة عند انتهاء مكالمة من رقم غير معروف.</li>
+        <li>لتشغيل التذكيرات، الملاحظات النصية والصوتية، وسجل المكالمات.</li>
+        <li>لتحسين استقرار التطبيق عبر سجلات الأخطاء المحلية.</li>
+        <li>لمزامنة بياناتك عبر أجهزتك (فقط إذا فعّلت النسخ الاحتياطي على Drive).</li>
+        <li>لإرسال الإشعارات: تنبيهات المكالمات، التذكيرات المجدولة، حالة نجاح/
+          فشل النسخ الاحتياطي، تذكيرات انتهاء التجربة، وإشعارات إعادة التفاعل
+          الدورية. يمكنك تعطيل أي أو جميع الإشعارات من إعدادات Android ←
+          التطبيق ← BeeLead ← الإشعارات.</li>
+      </ul>
+      <div class="callout">
+        <strong>لا نستخدم بياناتك للإعلانات، ولا نبيعها، ولا نشاركها مع أي طرف ثالث
+        لأغراض تسويقية. لا يوجد في التطبيق أي متتبعات إعلانية. تُرسَل تحليلات
+        استخدام مجهولة الهوية (عدّادات أحداث فقط — بدون أي محتوى شخصي) إلى
+        Firebase Analytics لمساعدتنا على تحسين التطبيق.</strong>
+      </div>
+
+      <h2 id="ar-5">5. تخزين البيانات وأمنها</h2>
+      <ul>
+        <li>تُخزَّن البيانات في قاعدة بيانات SQLite محلية داخل مساحة التطبيق الخاصة.</li>
+        <li>يقدّم التطبيق ميزة <strong>قفل التطبيق</strong> اختيارياً: يمكنك طلب
+          رمز PIN أو المصادقة الحيوية للجهاز (بصمة/وجه) أو كليهما لفتح التطبيق.
+          يُخزَّن رمز PIN في <strong>Android Keystore / flutter_secure_storage</strong>؛
+          تُفوَّض المصادقة الحيوية إلى إطار Android Biometric — لا يتلقّى التطبيق
+          أو يخزّن بيانات بصمتك. ملاحظة: لم يعد تفعيل قفل التطبيق شرطاً
+          لاستخدام النسخ الاحتياطي على Google Drive.</li>
+        <li>يتم استثناء قاعدة البيانات والسجلات من النسخ الاحتياطي التلقائي لنظام
+          Android في ملفات <code>backup_rules.xml</code> و
+          <code>data_extraction_rules.xml</code>.</li>
+        <li>بياناتك الشخصية (جهات الاتصال، العملاء، الملاحظات،
+          التسجيلات) <strong>لا تُرسَل أبداً</strong> إلى أي خادم نديره — لا نمتلك
+          خوادم تجمع بياناتك الشخصية. تُرسَل تحليلات الاستخدام المجهولة الهوية
+          (عدّادات الأحداث فقط) إلى Firebase Analytics — راجع القسمين 2.5 و 6.</li>
+      </ul>
+
+      <h2 id="ar-6">6. خدمات الطرف الثالث</h2>
+      <p>قد يستخدم التطبيق الخدمات التالية:</p>
+      <ul>
+        <li><strong>Google Play Services</strong> — لتحديثات التطبيق داخل التطبيق
+          (In-App Updates). راجع
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</li>
+        <li><strong>Firebase Analytics</strong> — إحصاءات استخدام مجهولة الهوية
+          ومجمّعة (عدّادات أحداث، اللغة، حالة الاشتراك المميّز) لمساعدتنا على فهم
+          الميزات الأكثر استخداماً وتحسين التطبيق. لا يُرسَل أي محتوى شخصي.
+          راجع <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">خصوصية Firebase</a>.</li>
+        <li><strong>Google Play In-App Review API</strong> — لطلب تقييمك للتطبيق
+          على متجر Play بعد تسجيلك لعدد من العملاء. تتحكّم Google في
+          متى (وما إذا كانت) ستظهر نافذة التقييم.</li>
+        <li><strong>Google Sign-In</strong> — فقط عند تسجيل دخولك للنسخ الاحتياطي
+          على Drive.</li>
+        <li><strong>Google Drive API</strong> — لتخزين نسخة احتياطية داخل حسابك
+          الشخصي على Drive.</li>
+        <li><strong>Firebase Crashlytics</strong> — إبلاغ تلقائي عن الأعطال
+          والأخطاء لمساعدتنا في تشخيص وإصلاح مشكلات الاستقرار. تُرسَل بيانات
+          التشخيص فقط (تتبّع المكدس، طراز الجهاز، إصدار النظام، إصدار التطبيق،
+          معرّف الجهاز المجهول). راجع <a href="https://firebase.google.com/support/privacy"
+          target="_blank" rel="noopener">خصوصية Firebase</a>.</li>
+        <li><strong>Google Play Billing</strong> — يعالج الاشتراكات داخل التطبيق
+          والشراء مدى الحياة. راجع <a href="https://policies.google.com/privacy"
+          target="_blank" rel="noopener">سياسة خصوصية Google Play</a>.</li>
+        <li><strong>WhatsApp</strong> — من شاشة تفاصيل العميل، يمكنك فتح
+          WhatsApp مع رقم هاتف ذلك العميل مُعبَّأً مسبقاً. يفتح هذا WhatsApp
+          مباشرة؛ لا تُرسَل أي بيانات إلينا أو لأي وسيط. WhatsApp خدمة منفصلة
+          تديرها Meta — راجع <a href="https://www.whatsapp.com/legal/privacy-policy"
+          target="_blank" rel="noopener">سياسة خصوصية WhatsApp</a>. لا يقرأ التطبيق
+          أو يخزّن أي محتوى من محادثات WhatsApp الخاصة بك.</li>
+      </ul>
+
+      <h2 id="ar-7">7. النسخ الاحتياطي على Google Drive</h2>
+      <p>
+        هذه الميزة <strong>اختيارية تماماً</strong>. عند تفعيلها:
+      </p>
+      <ul>
+        <li>يُرفَع ملف ZIP يحتوي على بياناتك (العملاء، الملاحظات،
+          التسجيلات الصوتية) إلى مجلد <code>BeeLead_Backups</code> داخل حساب
+          Google Drive الخاص بك.</li>
+        <li>التطبيق لا يطّلع على هذا الملف، ولا يوجد وسيط بينك وبين Google.</li>
+        <li>يمكنك حذف النسخة الاحتياطية في أي وقت من داخل التطبيق أو من Drive مباشرة.</li>
+      </ul>
+
+      <h2 id="ar-8">8. مشاركة البيانات</h2>
+      <p>لا نشارك بياناتك مع أي طرف ثالث، إلا في الحالات التالية:</p>
+      <ul>
+        <li>عند موافقتك الصريحة (مثل النسخ الاحتياطي على Drive الخاص بك).</li>
+        <li><strong>تحليلات استخدام مجهولة الهوية ومجمّعة</strong> تُشارَك مع
+          Google (Firebase) بصفتها معالج التحليلات لدينا — تشمل عدّادات الأحداث
+          وخصائص على مستوى الجهاز فقط، ولا تشمل أي محتوى شخصي أبداً.</li>
+        <li>عند الالتزام القانوني (طلب رسمي من جهة قضائية مختصة).</li>
+      </ul>
+
+      <h2 id="ar-9">9. مدة الاحتفاظ بالبيانات</h2>
+      <ul>
+        <li>بيانات العملاء: تبقى حتى تحذفها بنفسك.</li>
+        <li>التسجيلات الصوتية: تبقى حتى تحذفها أو تحذف العميل المرتبط بها.</li>
+        <li>سجلات الأخطاء: تُنظَّف تلقائياً بعد 30 يوماً.</li>
+        <li>إدخالات المكالمات المعلَّقة (غير المحفوظة): تُحذَف تلقائياً بعد 48
+          ساعة ما لم تحفظها كعميل.</li>
+        <li>عند حذف التطبيق: تُحذَف جميع البيانات المحلية نهائياً.</li>
+      </ul>
+
+      <h2 id="ar-10">10. حقوقك</h2>
+      <ul>
+        <li><strong>الوصول:</strong> يمكنك عرض جميع بياناتك من داخل التطبيق.</li>
+        <li><strong>التصدير:</strong> يمكنك تصدير بياناتك كملف Excel أو PDF.</li>
+        <li><strong>الحذف:</strong> يمكنك حذف عميل أو جميع البيانات من الإعدادات.</li>
+        <li><strong>سحب الأذونات:</strong> يمكنك إلغاء أي إذن من إعدادات Android.</li>
+        <li><strong>طلب حذف التحليلات:</strong> نظراً لعدم وجود حسابات مستخدمين
+          في التطبيق، لا يوجد زر داخل التطبيق لحذف تحليلاتك المجهولة. لطلب
+          الحذف، راسلنا على <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a>
+          مع ذكر معرّف تثبيت Firebase لجهازك (يظهر في الإعدادات ← التشخيصات)،
+          وسنقوم بحذفه من لوحة تحكم Firebase خلال 30 يوماً.</li>
+      </ul>
+
+      <h2 id="ar-11">11. خصوصية الأطفال</h2>
+      <p>
+        التطبيق غير موجَّه للأطفال دون 13 عاماً، ولا نجمع بياناتهم عن قصد. إذا
+        اكتشفت أن طفلاً قدّم بياناته، يُرجى التواصل معنا لحذفها.
+      </p>
+
+      <h2 id="ar-12">12. التغييرات على السياسة</h2>
+      <p>
+        قد نحدّث هذه السياسة من وقت لآخر. سيظهر تاريخ آخر تحديث في أعلى الصفحة.
+        استمرارك في استخدام التطبيق بعد التحديث يعني موافقتك عليه.
+      </p>
+
+      <h2 id="ar-13">13. التواصل معنا</h2>
+      <p>لأي استفسار يتعلق بالخصوصية، يمكنك التواصل عبر:</p>
+      <div class="contact-box">
+        <p style="margin:0 0 8px;"><strong>البريد الإلكتروني:</strong>
+          <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a></p>
+        <p style="margin:0;"><strong>دعم التطبيق:</strong>
+          <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a></p>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- ENGLISH VERSION                                             -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div lang-block="en" id="content-en" dir="ltr">
+
+      <div class="meta">
+        <span><strong>App:</strong> BeeLead</span>
+        <span><strong>Package ID:</strong> com.beelead.beelead</span>
+        <span><strong>Platform:</strong> Android</span>
+        <span><strong>Developer:</strong> BeeLead Team</span>
+      </div>
+
+      <div class="callout info">
+        <strong>Quick summary:</strong> BeeLead helps you capture leads from
+        incoming phone calls. Your data is stored <strong>locally on your device</strong>
+        by default. We do not sell your data, and we do not share it with third parties
+        for marketing. We collect <strong>anonymous usage analytics</strong> (via
+        Firebase Analytics) to improve the App, and we only collect what is strictly
+        necessary to deliver the service.
+      </div>
+
+      <div class="toc">
+        <h4>Table of Contents</h4>
+        <ol>
+          <li><a href="#en-1">Introduction</a></li>
+          <li><a href="#en-2">Information We Collect</a></li>
+          <li><a href="#en-3">Permissions &amp; Why We Need Them</a></li>
+          <li><a href="#en-4">How We Use Your Information</a></li>
+          <li><a href="#en-5">Data Storage &amp; Security</a></li>
+          <li><a href="#en-6">Third-Party Services</a></li>
+          <li><a href="#en-7">Google Drive Backup</a></li>
+          <li><a href="#en-8">Data Sharing</a></li>
+          <li><a href="#en-9">Data Retention</a></li>
+          <li><a href="#en-10">Your Rights</a></li>
+          <li><a href="#en-11">Children's Privacy</a></li>
+          <li><a href="#en-12">Changes to This Policy</a></li>
+          <li><a href="#en-13">Contact Us</a></li>
+        </ol>
+      </div>
+
+      <h2 id="en-1">1. Introduction</h2>
+      <p>
+        This Privacy Policy describes how <strong>BeeLead</strong> ("the App", "we",
+        "us") handles your information. By installing and using the App, you agree
+        to the practices described below. If you do not agree, please uninstall the
+        App.
+      </p>
+      <p>
+        BeeLead is designed to be <em>offline-first</em>: most of your data is stored
+        in a local database on your device.
+      </p>
+
+      <h2 id="en-2">2. Information We Collect</h2>
+
+      <h3>2.1 Call Information</h3>
+      <ul>
+        <li>Phone numbers of incoming / outgoing / missed calls — <em>only if you
+          grant the permission</em>.</li>
+        <li>Call type, duration, date, and time.</li>
+        <li>This information is used to show a post-call prompt asking whether to save the caller as a lead.</li>
+        <li>When a call from an unknown number ends and you do not save it
+          immediately, the App temporarily stores the number as a "pending call"
+          (with timestamp) for up to 48 hours so you can revisit and save it
+          later. Pending calls older than 48 hours are automatically deleted.</li>
+      </ul>
+
+      <h3>2.2 Contacts</h3>
+      <ul>
+        <li><strong>Read contacts</strong> — to import contacts as leads or to avoid
+          prompting you to save numbers that already exist.</li>
+        <li><strong>Write contacts</strong> — to save a lead as a device contact,
+          <em>only when you explicitly request it</em>.</li>
+      </ul>
+
+      <h3>2.3 Voice Recordings</h3>
+      <ul>
+        <li>When you use the "voice note" feature, audio is captured from the device
+          microphone and stored locally within the App.</li>
+        <li>Recordings are never uploaded to any server unless you explicitly enable
+          your own Google Drive backup.</li>
+      </ul>
+
+      <h3>2.4 Lead Data</h3>
+      <ul>
+        <li>Name, phone number, text notes, labels, and reminders you create.</li>
+        <li>Call history associated with each lead.</li>
+        <li>Phone numbers are normalized (country-code normalized, whitespace
+          and formatting stripped) before storage, and new leads are automatically
+          deduplicated against existing leads by their normalized phone number to
+          prevent duplicate entries.</li>
+      </ul>
+
+      <h3>2.5 Device &amp; Diagnostics</h3>
+      <ul>
+        <li>Device model, Android version, app version.</li>
+        <li>Crash and error logs are transmitted to <strong>Firebase Crashlytics</strong>
+          (a Firebase product) along with the anonymous device ID, to help us
+          diagnose and fix bugs. No phone numbers, contact data, or lead content
+          is included in crash reports.</li>
+        <li>A randomly generated anonymous device ID to deduplicate error reports.</li>
+        <li><strong>Anonymous usage analytics</strong> via Firebase Analytics:
+          aggregated, non-personal event counts (e.g. <code>lead_captured</code>,
+          <code>reminder_set</code>, <code>premium_viewed</code>) and device-level
+          properties (language preference, premium status). <strong>No phone numbers,
+          names, notes, messages, or any personally identifiable content</strong> is
+          ever sent to analytics.</li>
+      </ul>
+
+      <h3>2.6 App Settings</h3>
+      <ul>
+        <li>Language preference, theme (light/dark), post-call prompt settings, and your
+          ignore list (numbers you chose to "Always ignore").</li>
+      </ul>
+
+      <h3>2.7 Purchases &amp; Subscriptions</h3>
+      <ul>
+        <li>The App offers optional premium subscriptions (monthly, yearly) and a
+          one-time lifetime purchase, processed entirely by <strong>Google Play
+          Billing</strong>. We do not process or store your payment information —
+          Google handles all payment, billing, and receipt validation. We only
+          receive a confirmation of your purchase status (premium vs. free) and
+          the purchase expiry date. See <a href="https://policies.google.com/privacy"
+          target="_blank" rel="noopener">Google Play Privacy Policy</a>.</li>
+        <li>Monthly and yearly subscriptions may be offered with a <strong>7-day
+          free trial</strong>. The trial is managed by Google Play Billing: if you
+          cancel before the trial ends, you will not be charged; otherwise, your
+          subscription begins automatically. We only store your trial eligibility
+          status locally to decide which features to unlock.</li>
+      </ul>
+
+      <h2 id="en-3">3. Permissions &amp; Why We Need Them</h2>
+      <p>
+        The App requests the following permissions. You may deny any of them, though
+        some features may stop working:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Permission</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>READ_PHONE_STATE</code></td><td>Detect call state (ringing / off-hook / idle).</td></tr>
+            <tr><td><code>READ_PHONE_NUMBERS</code></td><td>Retrieve the caller's number to show in the post-call prompt.</td></tr>
+            <tr><td><code>READ_CALL_LOG</code></td><td>Fallback source for the caller's number.</td></tr>
+            <tr><td><code>RECORD_AUDIO</code></td><td>Record voice notes that you create.</td></tr>
+            <tr><td><code>READ_CONTACTS</code></td><td>Import contacts as leads.</td></tr>
+            <tr><td><code>WRITE_CONTACTS</code></td><td>Save a lead as a device contact on request.</td></tr>
+            <tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>Show the post-call prompt over other apps.</td></tr>
+            <tr><td><code>POST_NOTIFICATIONS</code></td><td>Call notifications, reminder notifications, backup-status notifications, trial-expiry reminders, and re-engagement notifications (Android 13+).</td></tr>
+            <tr><td><code>FOREGROUND_SERVICE</code> / <code>_SPECIAL_USE</code></td><td>Run post-call prompts in the background.</td></tr>
+            <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Restart the post-call prompts foreground service and re-arm scheduled reminders after device reboot.</td></tr>
+            <tr><td><code>USE_BIOMETIC</code> / <code>USE_FINGERPRINT</code></td><td>Unlock the App using the device's biometric sensor (fingerprint/face) when App Lock is enabled.</td></tr>
+            <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Schedule exact reminders.</td></tr>
+            <tr><td><code>WAKE_LOCK</code></td><td>Keep the CPU awake during call processing and background tasks.</td></tr>
+            <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>Keep post-call prompts running in the background.</td></tr>
+            <tr><td><code>INTERNET</code></td><td>Optional backup &amp; update checks only.</td></tr>
+            <tr><td><code>com.android.vending.BILLING</code></td><td>Process in-app subscriptions and lifetime purchase via Google Play Billing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="en-4">4. How We Use Your Information</h2>
+      <ul>
+        <li>To provide the core feature — a post-call prompt after a call from an unknown number.</li>
+        <li>To power reminders, text and voice notes, and the call log.</li>
+        <li>To improve stability via local error logs.</li>
+        <li>To sync your data across devices (only if you enable Drive backup).</li>
+        <li>To send you notifications: call-related alerts, scheduled reminders,
+          backup success/failure status, trial-expiry reminders, and occasional
+          re-engagement prompts. You can disable any or all notifications from
+          Android Settings &rarr; App &rarr; BeeLead &rarr; Notifications.</li>
+      </ul>
+      <div class="callout">
+        <strong>We do NOT use your data for advertising, we do NOT sell it, and we
+        do NOT share it with third parties for marketing. The App contains no ad
+        trackers. Anonymous usage analytics (event counts only — no personal
+        content) are sent to Firebase Analytics to help us improve the App.</strong>
+      </div>
+
+      <h2 id="en-5">5. Data Storage &amp; Security</h2>
+      <ul>
+        <li>Data is stored in a local SQLite database inside the App's private sandbox.</li>
+        <li>The App offers an optional <strong>App Lock</strong> feature: you can
+          require a PIN, device biometric (fingerprint/face), or both to unlock
+          the App. The PIN is stored in <strong>Android Keystore /
+          flutter_secure_storage</strong>; biometric authentication is delegated
+          to the Android Biometric framework — the App never receives or stores
+          your fingerprint data. Note: enabling App Lock is no longer required
+          to use Google Drive backup.</li>
+        <li>The database and logs are excluded from Android's automatic backup via
+          <code>backup_rules.xml</code> and <code>data_extraction_rules.xml</code>.</li>
+        <li>Your personal data (contacts, leads, notes, recordings) is <strong>never</strong>
+          transmitted to any server we operate — we do not maintain a backend that
+          collects personal data. Anonymous usage analytics (event counts only) are
+          sent to Firebase Analytics — see sections 2.5 and 6.</li>
+      </ul>
+
+      <h2 id="en-6">6. Third-Party Services</h2>
+      <p>The App may use the following services:</p>
+      <ul>
+        <li><strong>Google Play Services</strong> — In-App Updates. See
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+        <li><strong>Firebase Analytics</strong> — anonymous, aggregated usage
+          statistics (event counts, language, premium status) to help us understand
+          which features are used and improve the App. No personal content is sent.
+          See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy</a>.</li>
+        <li><strong>Google Play In-App Review API</strong> — to prompt you to rate
+          the App on the Play Store after you've captured several leads. Google
+          controls when (and whether) the review dialog appears.</li>
+        <li><strong>Google Sign-In</strong> — only when you sign in for Drive backup.</li>
+        <li><strong>Google Drive API</strong> — to store backups inside your own
+          Google account.</li>
+        <li><strong>Firebase Crashlytics</strong> — automatic crash and error
+          reporting to help us diagnose and fix stability issues. Only diagnostic
+          data (stack traces, device model, OS version, app version, anonymous
+          device ID) is sent. See <a href="https://firebase.google.com/support/privacy"
+          target="_blank" rel="noopener">Firebase Privacy</a>.</li>
+        <li><strong>Google Play Billing</strong> — processes in-app subscriptions
+          and the lifetime purchase. See <a href="https://policies.google.com/privacy"
+          target="_blank" rel="noopener">Google Play Privacy Policy</a>.</li>
+        <li><strong>WhatsApp</strong> — from a lead's detail screen, you can open
+          WhatsApp pre-filled with that lead's phone number. This launches
+          WhatsApp directly; no data is sent to us or to any intermediary.
+          WhatsApp is a separate service operated by Meta — see <a
+          href="https://www.whatsapp.com/legal/privacy-policy"
+          target="_blank" rel="noopener">WhatsApp Privacy Policy</a>. The App does
+          not read or store any content from your WhatsApp conversations.</li>
+      </ul>
+
+      <h2 id="en-7">7. Google Drive Backup</h2>
+      <p>This feature is <strong>entirely optional</strong>. When enabled:</p>
+      <ul>
+        <li>A ZIP file containing your data (leads, notes, voice recordings) is
+          uploaded to a folder named <code>BeeLead_Backups</code> inside your own
+          Google Drive.</li>
+        <li>The App never reads this file, and there is no intermediary between you
+          and Google.</li>
+        <li>You can delete the backup at any time from within the App or from Drive
+          directly.</li>
+      </ul>
+
+      <h2 id="en-8">8. Data Sharing</h2>
+      <p>We do not share your data with third parties except:</p>
+      <ul>
+        <li>With your explicit consent (e.g., your own Drive backup).</li>
+        <li><strong>Anonymous, aggregated usage analytics</strong> are shared with
+          Google (Firebase) as our analytics processor — this includes event counts
+          and device-level properties only, never personal content.</li>
+        <li>When required by law (a valid legal request from a competent authority).</li>
+      </ul>
+
+      <h2 id="en-9">9. Data Retention</h2>
+      <ul>
+        <li>Lead data: kept until you delete it.</li>
+        <li>Voice recordings: kept until you delete them or the associated lead.</li>
+        <li>Error logs: automatically cleaned after 30 days.</li>
+        <li>Pending (unsaved) call entries: automatically deleted after 48 hours
+          unless you save them as a lead.</li>
+        <li>Uninstalling the App permanently removes all local data.</li>
+      </ul>
+
+      <h2 id="en-10">10. Your Rights</h2>
+      <ul>
+        <li><strong>Access:</strong> view all your data from within the App.</li>
+        <li><strong>Export:</strong> export your data as Excel or PDF.</li>
+        <li><strong>Delete:</strong> delete any lead or all data from Settings.</li>
+        <li><strong>Revoke permissions:</strong> revoke any permission from Android Settings.</li>
+        <li><strong>Request analytics deletion:</strong> because the App has no user
+          accounts, there is no in-app button to delete your anonymous analytics. To
+          request deletion, email us at
+          <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a>
+          with your device's Firebase Installation ID (visible in the App's Settings
+          &rarr; Diagnostics) and we will action the deletion from the Firebase Console
+          within 30 days.</li>
+      </ul>
+
+      <h2 id="en-11">11. Children's Privacy</h2>
+      <p>
+        The App is not intended for children under 13, and we do not knowingly
+        collect their data. If you believe a child has provided us with information,
+        please contact us so we can delete it.
+      </p>
+
+      <h2 id="en-12">12. Changes to This Policy</h2>
+      <p>
+        We may update this Policy from time to time. The "Last updated" date at the
+        top will reflect the latest revision. Continued use of the App after an
+        update means you accept the new terms.
+      </p>
+
+      <h2 id="en-13">13. Contact Us</h2>
+      <p>For any privacy-related inquiries, please reach out to:</p>
+      <div class="contact-box">
+        <p style="margin:0 0 8px;"><strong>Email:</strong>
+          <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a></p>
+        <p style="margin:0;"><strong>Support:</strong>
+          <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a></p>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- SPANISH VERSION                                             -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div lang-block="es" id="content-es" dir="ltr">
+
+      <div class="meta">
+        <span><strong>Aplicación:</strong> BeeLead</span>
+        <span><strong>ID del paquete:</strong> com.beelead.beelead</span>
+        <span><strong>Plataforma:</strong> Android</span>
+        <span><strong>Desarrollador:</strong> Equipo BeeLead</span>
+      </div>
+
+      <div class="callout info">
+        <strong>Resumen rápido:</strong> BeeLead te ayuda a capturar clientes de las llamadas entrantes. Tus datos se almacenan
+        <strong>localmente en tu dispositivo</strong> de forma predeterminada. No
+        vendemos tus datos ni los compartimos con terceros para fines de marketing.
+        Recopilamos <strong>analíticas de uso anónimas</strong> (vía Firebase
+        Analytics) para mejorar la Aplicación, y solo recopilamos lo estrictamente
+        necesario para prestar el servicio.
+      </div>
+
+      <div class="toc">
+        <h4>Índice de Contenidos</h4>
+        <ol>
+          <li><a href="#es-1">Introducción</a></li>
+          <li><a href="#es-2">Información que Recopilamos</a></li>
+          <li><a href="#es-3">Permisos y por qué los necesitamos</a></li>
+          <li><a href="#es-4">Cómo Usamos tu Información</a></li>
+          <li><a href="#es-5">Almacenamiento y Seguridad de Datos</a></li>
+          <li><a href="#es-6">Servicios de Terceros</a></li>
+          <li><a href="#es-7">Copia de Seguridad en Google Drive</a></li>
+          <li><a href="#es-8">Compartir Datos</a></li>
+          <li><a href="#es-9">Retención de Datos</a></li>
+          <li><a href="#es-10">Tus Derechos</a></li>
+          <li><a href="#es-11">Privacidad de Menores</a></li>
+          <li><a href="#es-12">Cambios en esta Política</a></li>
+          <li><a href="#es-13">Contáctanos</a></li>
+        </ol>
+      </div>
+
+      <h2 id="es-1">1. Introducción</h2>
+      <p>
+        Esta Política de Privacidad describe cómo <strong>BeeLead</strong> ("la
+        Aplicación", "nosotros") maneja tu información. Al instalar y usar la
+        Aplicación, aceptas las prácticas descritas a continuación. Si no estás de
+        acuerdo, por favor desinstala la Aplicación.
+      </p>
+      <p>
+        BeeLead está diseñada para funcionar <em>prioritariamente sin conexión</em>
+        (offline-first): la mayor parte de tus datos se almacena en una base de datos
+        local en tu dispositivo.
+      </p>
+
+      <h2 id="es-2">2. Información que Recopilamos</h2>
+
+      <h3>2.1 Información de Llamadas</h3>
+      <ul>
+        <li>Números de teléfono de llamadas entrantes / salientes / perdidas —
+          <em>solo si otorgas el permiso</em>.</li>
+        <li>Tipo de llamada, duración, fecha y hora.</li>
+        <li>Esta información se utiliza para mostrar un aviso tras la llamada que te pregunta si quieres guardar al llamante como cliente.</li>
+        <li>Cuando termina una llamada de un número desconocido y no la guardas
+          inmediatamente, la Aplicación almacena temporalmente el número como
+          "llamada pendiente" (con marca de tiempo) hasta por 48 horas para que
+          puedas revisarla y guardarla más tarde. Las llamadas pendientes de más
+          de 48 horas se eliminan automáticamente.</li>
+      </ul>
+
+      <h3>2.2 Contactos</h3>
+      <ul>
+        <li><strong>Leer contactos</strong> — para importar contactos como clientes o para evitar pedirte que guardes números que ya existen.</li>
+        <li><strong>Escribir contactos</strong> — para guardar un cliente
+          como contacto del dispositivo, <em>solo cuando lo solicitas explícitamente</em>.</li>
+      </ul>
+
+      <h3>2.3 Grabaciones de Voz</h3>
+      <ul>
+        <li>Cuando usas la función de "nota de voz", el audio se captura desde el
+          micrófono del dispositivo y se almacena localmente dentro de la Aplicación.</li>
+        <li>Las grabaciones nunca se suben a ningún servidor a menos que tú habilites
+          explícitamente tu propia copia de seguridad en Google Drive.</li>
+      </ul>
+
+      <h3>2.4 Datos de Clientes</h3>
+      <ul>
+        <li>Nombre, número de teléfono, notas de texto, etiquetas y recordatorios
+          que tú creas.</li>
+        <li>Historial de llamadas asociado a cada cliente.</li>
+        <li>Los números de teléfono se normalizan (código de país normalizado,
+          espacios y formato eliminados) antes de almacenarse, y los nuevos
+          clientes se deduplican automáticamente contra los existentes
+          por su número normalizado para evitar entradas duplicadas.</li>
+      </ul>
+
+      <h3>2.5 Dispositivo y Diagnóstico</h3>
+      <ul>
+        <li>Modelo del dispositivo, versión de Android, versión de la aplicación.</li>
+        <li>Los registros de fallos y errores se transmiten a <strong>Firebase
+          Crashlytics</strong> (un producto de Firebase) junto con el ID anónimo
+          del dispositivo, para ayudarnos a diagnosticar y corregir errores. No
+          se incluyen números de teléfono, datos de contactos ni contenido de
+          clientes en los informes de fallos.</li>
+        <li>Un ID de dispositivo anónimo generado aleatoriamente para deduplicar
+          informes de errores.</li>
+        <li><strong>Analíticas de uso anónimas</strong> vía Firebase Analytics:
+          conteos de eventos agregados y no personales (p. ej. <code>lead_captured</code>,
+          <code>reminder_set</code>, <code>premium_viewed</code>) y propiedades a
+          nivel de dispositivo (preferencia de idioma, estado premium). <strong>Nunca
+          se envían a las analíticas números de teléfono, nombres, notas, mensajes ni
+          ningún contenido identificable.</strong></li>
+      </ul>
+
+      <h3>2.6 Configuración de la Aplicación</h3>
+      <ul>
+        <li>Preferencia de idioma, tema (claro/oscuro), opciones de Avisos tras la llamada y tu
+          lista de números ignorados (números que elegiste "ignorar siempre").</li>
+      </ul>
+
+      <h3>2.7 Compras y Suscripciones</h3>
+      <ul>
+        <li>La Aplicación ofrece suscripciones premium opcionales (mensual, anual)
+          y una compra única de por vida, procesadas enteramente por <strong>Google
+          Play Billing</strong>. No procesamos ni almacenamos tu información de
+          pago — Google maneja todo el pago, facturación y validación de recibos.
+          Solo recibimos confirmación de tu estado de compra (premium vs. gratis)
+          y la fecha de vencimiento. Ver <a href="https://policies.google.com/privacy"
+          target="_blank" rel="noopener">Política de Privacidad de Google Play</a>.</li>
+        <li>Las suscripciones mensual y anual pueden ofrecerse con una <strong>prueba
+          gratuita de 7 días</strong>. La prueba es gestionada por Google Play
+          Billing: si cancelas antes de que termine la prueba, no se te cobrará;
+          de lo contrario, tu suscripción comienza automáticamente. Solo
+          almacenamos tu elegibilidad para la prueba localmente para decidir
+          qué funciones desbloquear.</li>
+      </ul>
+
+      <h2 id="es-3">3. Permisos y por qué los necesitamos</h2>
+      <p>
+        La Aplicación solicita los siguientes permisos. Puedes denegar cualquiera de
+        ellos, aunque algunas funciones pueden dejar de funcionar:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Permiso</th><th>Propósito</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>READ_PHONE_STATE</code></td><td>Detectar el estado de la llamada (sonando / descolgado / inactivo).</td></tr>
+            <tr><td><code>READ_PHONE_NUMBERS</code></td><td>Obtener el número del llamante para mostrarlo en el aviso tras la llamada.</td></tr>
+            <tr><td><code>READ_CALL_LOG</code></td><td>Fuente alternativa para obtener el número del llamante.</td></tr>
+            <tr><td><code>RECORD_AUDIO</code></td><td>Grabar las notas de voz que tú creas.</td></tr>
+            <tr><td><code>READ_CONTACTS</code></td><td>Importar contactos como clientes.</td></tr>
+            <tr><td><code>WRITE_CONTACTS</code></td><td>Guardar un cliente como contacto del dispositivo cuando lo solicitas.</td></tr>
+            <tr><td><code>SYSTEM_ALERT_WINDOW</code></td><td>Mostrar el aviso tras la llamada sobre otras apps.</td></tr>
+            <tr><td><code>POST_NOTIFICATIONS</code></td><td>Notificaciones de llamadas, recordatorios, estado de copia de seguridad, recordatorios de vencimiento de prueba y notificaciones de re-interacción (Android 13+).</td></tr>
+            <tr><td><code>FOREGROUND_SERVICE</code> / <code>_SPECIAL_USE</code></td><td>Avisos tras la llamada en segundo plano.</td></tr>
+            <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Reiniciar el servicio de Avisos tras la llamada en primer plano y rearmar recordatorios programados después de reiniciar el dispositivo.</td></tr>
+            <tr><td><code>USE_BIOMETIC</code> / <code>USE_FINGERPRINT</code></td><td>Desbloquear la Aplicación usando el sensor biométrico del dispositivo (huella/cara) cuando el Bloqueo de App está activado.</td></tr>
+            <tr><td><code>SCHEDULE_EXACT_ALARM</code></td><td>Programar recordatorios exactos.</td></tr>
+            <tr><td><code>WAKE_LOCK</code></td><td>Mantener la CPU activa durante el procesamiento de llamadas y tareas en segundo plano.</td></tr>
+            <tr><td><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td><td>Mantener los Avisos tras la llamada activos en segundo plano.</td></tr>
+            <tr><td><code>INTERNET</code></td><td>Solo para copia de seguridad opcional y comprobación de actualizaciones.</td></tr>
+            <tr><td><code>com.android.vending.BILLING</code></td><td>Procesar suscripciones dentro de la aplicación y compra de por vida vía Google Play Billing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="es-4">4. Cómo Usamos tu Información</h2>
+      <ul>
+        <li>Para proporcionar la función principal — un aviso tras la llamada de un número desconocido.</li>
+        <li>Para gestionar recordatorios, notas de texto y voz, y el historial de
+          llamadas.</li>
+        <li>Para mejorar la estabilidad mediante registros de errores locales.</li>
+        <li>Para sincronizar tus datos entre dispositivos (solo si activas la copia
+          de seguridad en Drive).</li>
+        <li>Para enviarte notificaciones: alertas de llamadas, recordatorios
+          programados, estado de éxito/fallo de copia de seguridad,
+          recordatorios de vencimiento de prueba y notificaciones periódicas
+          de re-interacción. Puedes desactivar todas o algunas notificaciones
+          desde Ajustes de Android → Aplicación → BeeLead → Notificaciones.</li>
+      </ul>
+      <div class="callout">
+        <strong>NO utilizamos tus datos para publicidad, NO los vendemos, y NO los
+        compartimos con terceros para fines de marketing. La Aplicación no contiene
+        rastreadores publicitarios. Las analíticas de uso anónimas (solo conteos de
+        eventos — sin contenido personal) se envían a Firebase Analytics para
+        ayudarnos a mejorar la Aplicación.</strong>
+      </div>
+
+      <h2 id="es-5">5. Almacenamiento y Seguridad de Datos</h2>
+      <ul>
+        <li>Los datos se almacenan en una base de datos SQLite local dentro del
+          entorno privado de la Aplicación.</li>
+        <li>La Aplicación ofrece una función opcional de <strong>Bloqueo de App</strong>:
+          puedes requerir un PIN, biometría del dispositivo (huella/cara), o ambos
+          para desbloquear la Aplicación. El PIN se almacena en <strong>Android
+          Keystore / flutter_secure_storage</strong>; la autenticación biométrica
+          se delega al framework Android Biometric — la Aplicación nunca recibe
+          ni almacena tus datos de huella. Nota: activar el Bloqueo de App ya no
+          es necesario para usar la copia de seguridad de Google Drive.</li>
+        <li>La base de datos y los registros están excluidos de la copia de seguridad
+          automática de Android mediante <code>backup_rules.xml</code> y
+          <code>data_extraction_rules.xml</code>.</li>
+        <li>Tus datos personales (contactos, clientes, notas,
+          grabaciones) <strong>nunca</strong> se transmiten a ningún servidor que
+          operemos — no mantenemos ningún backend que recopile datos personales.
+          Las analíticas de uso anónimas (solo conteos de eventos) se envían a
+          Firebase Analytics — consulta las secciones 2.5 y 6.</li>
+      </ul>
+
+      <h2 id="es-6">6. Servicios de Terceros</h2>
+      <p>La Aplicación puede usar los siguientes servicios:</p>
+      <ul>
+        <li><strong>Google Play Services</strong> — Actualizaciones dentro de la App
+          (In-App Updates). Consulta la
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad de Google</a>.</li>
+        <li><strong>Firebase Analytics</strong> — estadísticas de uso anónimas y
+          agregadas (conteos de eventos, idioma, estado premium) para ayudarnos a
+          entender qué funciones se usan y mejorar la Aplicación. No se envía ningún
+          contenido personal. Consulta
+          <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacidad de Firebase</a>.</li>
+        <li><strong>Google Play In-App Review API</strong> — para pedirte que califiques
+          la Aplicación en Play Store después de que hayas capturado varios clientes. Google controla cuándo (y si) aparece el diálogo de reseña.</li>
+        <li><strong>Google Sign-In</strong> — solo cuando inicias sesión para la
+          copia de seguridad en Drive.</li>
+        <li><strong>Google Drive API</strong> — para almacenar copias de seguridad
+          dentro de tu propia cuenta de Google.</li>
+        <li><strong>Firebase Crashlytics</strong> — reporte automático de fallos
+          y errores para ayudarnos a diagnosticar y corregir problemas de
+          estabilidad. Solo se envían datos de diagnóstico (rastros de pila,
+          modelo de dispositivo, versión de SO, versión de la aplicación, ID
+          anónimo de dispositivo). Ver <a href="https://firebase.google.com/support/privacy"
+          target="_blank" rel="noopener">Privacidad de Firebase</a>.</li>
+        <li><strong>Google Play Billing</strong> — procesa suscripciones dentro
+          de la aplicación y la compra de por vida. Ver <a href="https://policies.google.com/privacy"
+          target="_blank" rel="noopener">Política de Privacidad de Google Play</a>.</li>
+        <li><strong>WhatsApp</strong> — desde la pantalla de detalles del cliente,
+          puedes abrir WhatsApp con el número de teléfono del cliente prellenado.
+          Esto inicia WhatsApp directamente; no se envían datos a nosotros ni a
+          ningún intermediario. WhatsApp es un servicio separado operado por
+          Meta — ver <a href="https://www.whatsapp.com/legal/privacy-policy"
+          target="_blank" rel="noopener">Política de Privacidad de WhatsApp</a>.
+          La Aplicación no lee ni almacena ningún contenido de tus conversaciones
+          de WhatsApp.</li>
+      </ul>
+
+      <h2 id="es-7">7. Copia de Seguridad en Google Drive</h2>
+      <p>Esta función es <strong>totalmente opcional</strong>. Cuando se activa:</p>
+      <ul>
+        <li>Un archivo ZIP con tus datos (clientes, notas, grabaciones
+          de voz) se sube a una carpeta llamada <code>BeeLead_Backups</code> dentro
+          de tu propio Google Drive.</li>
+        <li>La Aplicación nunca lee este archivo, y no existe ningún intermediario
+          entre tú y Google.</li>
+        <li>Puedes eliminar la copia de seguridad en cualquier momento desde la
+          Aplicación o directamente desde Drive.</li>
+      </ul>
+
+      <h2 id="es-8">8. Compartir Datos</h2>
+      <p>No compartimos tus datos con terceros excepto:</p>
+      <ul>
+        <li>Con tu consentimiento explícito (p. ej., tu propia copia de seguridad en
+          Drive).</li>
+        <li><strong>Analíticas de uso anónimas y agregadas</strong> se comparten con
+          Google (Firebase) como nuestro procesador de analíticas — esto incluye
+          conteos de eventos y propiedades a nivel de dispositivo solamente, nunca
+          contenido personal.</li>
+        <li>Cuando lo exija la ley (una solicitud legal válida de una autoridad
+          competente).</li>
+      </ul>
+
+      <h2 id="es-9">9. Retención de Datos</h2>
+      <ul>
+        <li>Datos de clientes: se conservan hasta que los elimines.</li>
+        <li>Grabaciones de voz: se conservan hasta que las elimines o elimines el
+          cliente asociado.</li>
+        <li>Registros de errores: se limpian automáticamente después de 30 días.</li>
+        <li>Entradas de llamadas pendientes (no guardadas): se eliminan
+          automáticamente después de 48 horas a menos que las guardes como
+          cliente.</li>
+        <li>Al desinstalar la Aplicación, todos los datos locales se eliminan
+          permanentemente.</li>
+      </ul>
+
+      <h2 id="es-10">10. Tus Derechos</h2>
+      <ul>
+        <li><strong>Acceso:</strong> ver todos tus datos desde la Aplicación.</li>
+        <li><strong>Exportar:</strong> exportar tus datos como Excel o PDF.</li>
+        <li><strong>Eliminar:</strong> eliminar cualquier cliente o todos
+          los datos desde Ajustes.</li>
+        <li><strong>Revocar permisos:</strong> revocar cualquier permiso desde los
+          Ajustes de Android.</li>
+        <li><strong>Solicitar eliminación de analíticas:</strong> como la Aplicación
+          no tiene cuentas de usuario, no hay un botón dentro de la app para eliminar
+          tus analíticas anónimas. Para solicitar la eliminación, envíanos un correo
+          a <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a>
+          con el ID de instalación de Firebase de tu dispositivo (visible en Ajustes
+          &rarr; Diagnósticos de la Aplicación) y realizaremos la eliminación desde la
+          consola de Firebase dentro de los 30 días.</li>
+      </ul>
+
+      <h2 id="es-11">11. Privacidad de Menores</h2>
+      <p>
+        La Aplicación no está destinada a menores de 13 años, y no recopilamos sus
+        datos a sabiendas. Si crees que un menor nos ha proporcionado información,
+        por favor contáctanos para que podamos eliminarla.
+      </p>
+
+      <h2 id="es-12">12. Cambios en esta Política</h2>
+      <p>
+        Podemos actualizar esta Política de vez en cuando. La fecha de "Última
+        actualización" en la parte superior reflejará la última revisión. El uso
+        continuado de la Aplicación después de una actualización significa que
+        aceptas los nuevos términos.
+      </p>
+
+      <h2 id="es-13">13. Contáctanos</h2>
+      <p>Para cualquier consulta relacionada con la privacidad, contáctanos en:</p>
+      <div class="contact-box">
+        <p style="margin:0 0 8px;"><strong>Correo electrónico:</strong>
+          <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a></p>
+        <p style="margin:0;"><strong>Soporte:</strong>
+          <a href="mailto:salimsabbah2022@gmail.com">salimsabbah2022@gmail.com</a></p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; <span id="year"></span> BeeLead. All rights reserved.
+  </footer>
+</main>
+
+<script>
+  // ── Page title & subtitle per language ───────────────────────────
+  const PAGE_TITLES = {
+    ar: { title: 'سياسة الخصوصية', sub: 'آخر تحديث: 2 ديسمبر 2026' },
+    en: { title: 'Privacy Policy',  sub: 'Last updated: December 2, 2026' },
+    es: { title: 'Política de Privacidad', sub: 'Última actualización: 2 de diciembre de 2026' }
+  };
+
+  const LANGS   = ['ar', 'en', 'es'];
+  const buttons = {
+    ar: document.getElementById('btn-ar'),
+    en: document.getElementById('btn-en'),
+    es: document.getElementById('btn-es')
+  };
+  const blocks = {
+    ar: document.getElementById('content-ar'),
+    en: document.getElementById('content-en'),
+    es: document.getElementById('content-es')
+  };
+  const htmlEl = document.documentElement;
+  const titleEl = document.getElementById('page-title');
+  const subEl   = document.getElementById('page-sub');
+
+  function setLang(lang){
+    if(!LANGS.includes(lang)) lang = 'ar';
+    LANGS.forEach(l => {
+      const active = l === lang;
+      blocks[l].classList.toggle('visible', active);
+      buttons[l].classList.toggle('active', active);
+    });
+    htmlEl.setAttribute('lang', lang);
+    htmlEl.setAttribute('dir',  lang === 'ar' ? 'rtl' : 'ltr');
+    titleEl.textContent = PAGE_TITLES[lang].title;
+    subEl.textContent   = PAGE_TITLES[lang].sub;
+    try { localStorage.setItem('beelead_lang', lang); } catch(e){}
+  }
+
+  buttons.ar.addEventListener('click', () => setLang('ar'));
+  buttons.en.addEventListener('click', () => setLang('en'));
+  buttons.es.addEventListener('click', () => setLang('es'));
+
+  // Restore preference; otherwise auto-detect from browser language
+  (function initLang(){
+    let saved = null;
+    try { saved = localStorage.getItem('beelead_lang'); } catch(e){}
+    if(!saved){
+      const nav = (navigator.language || 'ar').toLowerCase();
+      if(nav.startsWith('ar'))      saved = 'ar';
+      else if(nav.startsWith('es')) saved = 'es';
+      else                          saved = 'en';
+    }
+    setLang(saved);
+  })();
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
     gap:10px;
     font-weight:800;
     font-size: 22px;
